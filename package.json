@@ -1,6 +1,6 @@
 {
   "name": "obsidian-json-viewer",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "description": "Read-only JSON and JSONL tree viewer for Obsidian.",
   "license": "MIT",
   "author": "Viggo Meesters",

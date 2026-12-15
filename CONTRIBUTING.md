@@ -15,8 +15,6 @@ npm ci
 git config core.hooksPath .githooks
 ```
 
-After publishing a release, `./scripts/check.sh --release` (needs `gh`) verifies it: tag without `v`, not a draft, the assets and the manifest version.
-
 For manual testing, copy or symlink this repository into an Obsidian vault:
 
 ```text
@@ -24,6 +22,14 @@ For manual testing, copy or symlink this repository into an Obsidian vault:
 ```
 
 Reload Obsidian and enable **JSON Viewer** in **Settings -> Community plugins**.
+
+## Releasing
+
+Only the maintainer, or an agent the maintainer asked to release. With the version bump and the changelog section (heading `## [0.1.4] - <date>`, with the brackets) merged to `main`:
+
+- Dry run (everything except tag and publish): `./scripts/release-local.sh 0.1.4 --dry-run`
+- Release: `./scripts/release-local.sh 0.1.4` builds from a clean clone of `main`, runs `./scripts/check.sh`, tags, publishes `main.js`, `manifest.json`, `styles.css` and `SHA256SUMS.txt`, and reads the release back with `./scripts/check.sh --release` (tag without `v`, not a draft, the assets and the manifest version).
+- The release workflow in `.github/workflows` is not used while GitHub Actions is unavailable.
 
 ## Design constraints
 
