@@ -11,7 +11,7 @@
   --json-viewer-boolean: var(--code-keyword);
   --json-viewer-null: var(--code-important);
   --json-viewer-object: var(--code-function);
-  --json-viewer-array: var(--code-tag);
+  --json-viewer-array: var(--color-blue);
   padding: 16px 18px 32px;
 }
 
@@ -156,14 +156,14 @@
   white-space: pre-wrap;
 }
 
-.json-viewer__type-object > .json-viewer__row .json-viewer__badge,
-.json-viewer__type-object > summary .json-viewer__badge {
-  color: var(--json-viewer-object);
+/* Badge text stays muted and readable; the type colour is a tint behind it,
+   and only on the object's or array's own row, not on the items inside. */
+.json-viewer__type-object > summary > .json-viewer__badge {
+  background: color-mix(in srgb, var(--json-viewer-object) 15%, transparent);
 }
 
-.json-viewer__type-array > .json-viewer__row .json-viewer__badge,
-.json-viewer__type-array > summary .json-viewer__badge {
-  color: var(--json-viewer-array);
+.json-viewer__type-array > summary > .json-viewer__badge {
+  background: color-mix(in srgb, var(--json-viewer-array) 15%, transparent);
 }
 
 .json-viewer__type-string .json-viewer__value {

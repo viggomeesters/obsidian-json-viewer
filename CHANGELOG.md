@@ -2,7 +2,7 @@
 
 ## [Unreleased]
 
-- The tree and the raw view take their syntax colours from the theme (Obsidian's `--code-*` variables) instead of fixed colours, so they follow the theme and light/dark.
+- The tree and the raw view take their syntax colours from the theme (Obsidian's `--code-*` variables) instead of fixed colours, so they follow the theme and light/dark. Type badges have muted, readable text; an object or array shows its type colour as a soft tint behind its own badge.
 
 ## 0.1.3 - 2026-11-16
 
