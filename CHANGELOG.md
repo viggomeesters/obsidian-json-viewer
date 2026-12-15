@@ -1,6 +1,8 @@
 # Changelog
 
-## [Unreleased]
+All notable changes to JSON Viewer are documented here.
+
+## [0.1.4] - 2026-12-15
 
 - The tree and the raw view take their syntax colours from the theme (Obsidian's `--code-*` variables) instead of fixed colours, so they follow the theme and light/dark. Type badges have muted, readable text; an object or array shows its type colour as a soft tint behind its own badge.
 
@@ -14,8 +16,6 @@
 - Build large JSON trees and raw-source sections lazily, with paging and bounded outlines/search results. Based on the reviewed source proposal in PR #2.
 - Add DOM regressions for initial render size, paging, lazy raw source, searches outside the rendered page and JSONL pointer preservation.
 - Keep production builds platform independent.
-
-All notable changes to JSON Viewer are documented here.
 
 ## 0.1.1 - 2026-06-07
 
