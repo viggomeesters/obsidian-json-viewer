@@ -1,5 +1,9 @@
 # Changelog
 
+## [Unreleased]
+
+- The tree and the raw view take their syntax colours from the theme (Obsidian's `--code-*` variables) instead of fixed colours, so they follow the theme and light/dark.
+
 ## 0.1.3 - 2026-11-16
 
 - Maintenance verification for Obsidian 1.15.1 on macOS desktop.

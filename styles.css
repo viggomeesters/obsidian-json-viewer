@@ -4,13 +4,14 @@
   --json-viewer-border: var(--background-modifier-border);
   --json-viewer-muted: var(--text-muted);
   --json-viewer-code: var(--font-monospace);
-  --json-viewer-key: #ff4f9a;
-  --json-viewer-string: #e6d85c;
-  --json-viewer-number: #59c8ff;
-  --json-viewer-boolean: #ffad4d;
-  --json-viewer-null: #9a8cff;
-  --json-viewer-object: #39d98a;
-  --json-viewer-array: #64b5f6;
+  /* Syntax colours come from the theme, like code blocks. */
+  --json-viewer-key: var(--code-property);
+  --json-viewer-string: var(--code-string);
+  --json-viewer-number: var(--code-value);
+  --json-viewer-boolean: var(--code-keyword);
+  --json-viewer-null: var(--code-important);
+  --json-viewer-object: var(--code-function);
+  --json-viewer-array: var(--code-tag);
   padding: 16px 18px 32px;
 }
 
