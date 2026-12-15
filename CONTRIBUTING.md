@@ -5,10 +5,17 @@ Thanks for considering a contribution.
 ## Development setup
 
 ```bash
-npm install
-npm run build
-npx tsc --noEmit
+npm ci
+./scripts/check.sh
 ```
+
+`./scripts/check.sh` is the one local check: manifest and version rules, a clean `npm ci`, build, tests, Obsidian lint, bundle and privacy scans, and the type check. It needs Node with npm and `jq`, and checks the working tree, so commit or stash first. Enable the pre-push hook once per clone:
+
+```bash
+git config core.hooksPath .githooks
+```
+
+After publishing a release, `./scripts/check.sh --release` (needs `gh`) verifies it: tag without `v`, not a draft, the assets and the manifest version.
 
 For manual testing, copy or symlink this repository into an Obsidian vault:
 
@@ -33,4 +40,4 @@ Please include:
 - what changed
 - why it changed
 - screenshots for visible UI changes
-- validation output for `npm run build` and `npx tsc --noEmit`
+- the result of `./scripts/check.sh`
