@@ -14,8 +14,8 @@
   "homepage": "https://github.com/viggomeesters/obsidian-json-viewer#readme",
   "type": "module",
   "scripts": {
-    "build": "node esbuild.config.mjs production",
-    "dev": "node esbuild.config.mjs",
+    "build": "tsc --noEmit && node scripts/build.mjs",
+    "dev": "node scripts/build.mjs --dev",
     "test": "node scripts/render-regression-test.mjs",
     "lint": "eslint ."
   },
