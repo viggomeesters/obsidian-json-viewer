@@ -36,7 +36,7 @@ url="https://github.com/$repo.git"
 rc=0
 git ls-remote --exit-code --tags "$url" "refs/tags/$version" >/dev/null 2>&1 || rc=$?
 case $rc in
-0) fail "tag $version already exists" ;;
+0) fail "tag $version already exists; if no release belongs to it, remove it with: git push origin :refs/tags/$version" ;;
 2) ;;
 *) fail "could not read the tags of $repo (git exit $rc)" ;;
 esac
@@ -50,21 +50,31 @@ dir="$work/repo"
 tagged=0
 published=0
 cleanup() {
-	if [ $tagged -eq 1 ] && [ $published -eq 0 ] &&
-		[ "$(gh release view "$version" --repo "$repo" --json isDraft -q .isDraft 2>/dev/null)" = "false" ]; then
-		# gh reported an error but the release is live: a published release is never removed.
-		printf 'release-local: release %s is published although gh reported an error; leaving it and the tag in place. Verify with: GH_REPO=%s ./scripts/check.sh --release\n' "$version" "$repo" >&2
-	elif [ $tagged -eq 1 ] && [ $published -eq 0 ]; then
-		printf 'release-local: publishing failed; removing tag %s and any draft\n' "$version" >&2
-		gh release delete "$version" --repo "$repo" --yes >/dev/null 2>&1 || true
-		git -C "$dir" push -q origin ":refs/tags/$version" ||
-			printf 'release-local: could not remove the tag; run: git push origin :refs/tags/%s\n' "$version" >&2
+	# Finish also after a second Ctrl-C, or when the terminal or a pipe is gone.
+	trap '' HUP INT TERM PIPE
+	set +e
+	if [ $tagged -eq 1 ] && [ $published -eq 0 ]; then
+		# Only a draft, or a tag without a release, may go: what is public stays.
+		state=$(gh release view "$version" --repo "$repo" --json isDraft -q .isDraft 2>&1) || true
+		case $state in
+		true | *"release not found"*)
+			printf 'release-local: publishing failed; removing tag %s and any draft\n' "$version" >&2
+			[ "$state" != true ] || gh release delete "$version" --repo "$repo" --yes >/dev/null 2>&1 ||
+				printf 'release-local: could not remove the draft; run: gh release delete %s --repo %s --yes\n' "$version" "$repo" >&2
+			# Only the tag made here, never one that someone else pushed.
+			own=$(git -C "$dir" rev-parse "refs/tags/$version")
+			git -C "$dir" push -q --force-with-lease="refs/tags/$version:$own" origin ":refs/tags/$version" ||
+				printf 'release-local: could not remove the tag (it may not exist); look with: git ls-remote --tags origin %s\n' "$version" >&2
+			;;
+		false) printf 'release-local: stopped, but %s is already public; nothing removed. Check it with: ./scripts/check.sh --release\n' "$version" >&2 ;;
+		*) printf 'release-local: stopped, and the state of %s is unknown; nothing removed. Look with: gh release view %s --repo %s\n' "$version" "$version" "$repo" >&2 ;;
+		esac
 	fi
 	cd /
 	rm -rf "$work"
 }
 trap cleanup EXIT
-trap 'exit 130' INT TERM
+trap 'exit 130' HUP INT TERM
 
 printf '== Clean clone of %s main\n' "$repo"
 git clone -q --branch main "$url" "$dir"
@@ -96,8 +106,8 @@ fi
 
 printf '== Tag %s at %s\n' "$version" "$sha"
 git tag -a "$version" -m "$version"
-git push -q origin "refs/tags/$version"
 tagged=1
+git push -q origin "refs/tags/$version"
 
 printf '== Create the release\n'
 gh release create "$version" main.js manifest.json styles.css "$work/SHA256SUMS.txt" \
